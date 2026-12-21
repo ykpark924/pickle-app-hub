@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>원심무형앱</title>
-<meta name="app-version" content="2026.12.21-r3">
+<meta name="app-version" content="2026.12.21-r4">
 <meta name="theme-color" content="#254E8A">
 <style>
 :root{
@@ -630,9 +630,13 @@ body{
 <script>
 (function(){
 'use strict';
-var VERSION='2026.12.21-r3';
+var VERSION='2026.12.21-r4';
 var NOTICE_SEEN='wsa_notice_seen';
 var RELEASES=[
+ {v:"2026.12.21-r4", when:"2026-12-21", title:"🧰 백엔드 안정화", items:[
+  '스토어 사본처럼 실행 폴더에 페이지 원본·보조 파일이 없는 자리에서도 설치 파일(.zip)과 사용자 수가 동작하도록 백엔드를 정리했어요.',
+  '기록을 저장할 수 없는 자리에서도 앱 상태 응답이 실패하지 않게 했어요.'
+ ]},
  {v:"2026.12.21-r3", when:"2026-12-21", title:"⇅ 정렬순서 옵션", items:[
   '앱 목록 우상단에서 정렬순서를 고를 수 있어요 — 최신 제작순(기본)·오래된 제작순·이름순.',
   '지금 보이는 순서(최신 제작순, 원심무형앱은 맨 아래)가 기본값이에요.'
