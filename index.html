@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>원심무형앱</title>
-<meta name="app-version" content="2026.12.17-r1">
+<meta name="app-version" content="2026.12.21-r3">
 <meta name="theme-color" content="#254E8A">
 <style>
 :root{
@@ -58,6 +58,8 @@ body{
 .head .k{font-size:9.5px;font-weight:900;letter-spacing:.14em;color:var(--gold);white-space:nowrap}
 .head .rule{flex:1 1 auto;height:1px;background:linear-gradient(90deg,var(--gold),transparent);opacity:.55;min-width:10px}
 .head .count{flex:0 0 auto;font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}
+.sortbtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;min-height:26px;padding:0 9px;border:1px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink2);font-family:inherit;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.sortbtn:active{transform:translateY(1px)}
 /* ── 앱 카드 ─────────────────────────────── */
 .cards{display:flex;flex-direction:column;gap:9px;min-width:0}
 @media (min-width:660px){.cards{display:grid;grid-template-columns:1fr 1fr;align-items:start}}
@@ -167,6 +169,13 @@ body{
 .rel ul{margin:6px 0 0;padding-left:16px;display:flex;flex-direction:column;gap:3px}
 .rel li{font-size:11.5px;line-height:1.5;color:var(--ink2)}
 #releaseList{display:flex;flex-direction:column;gap:8px}
+.sortopts{display:flex;flex-direction:column;gap:7px}
+.sortopt{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line2);border-radius:11px;background:var(--card);color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
+.sortopt .so-t{font-size:13px;font-weight:800}
+.sortopt .so-s{font-size:10.5px;color:var(--muted)}
+.sortopt .so-ck{margin-left:auto;font-size:13px;font-weight:900;color:var(--brand2);visibility:hidden}
+.sortopt.on{border-color:var(--brand2);background:var(--soft)}
+.sortopt.on .so-ck{visibility:visible}
 /* ── 알림 ────────────────────────────────── */
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);z-index:60;background:rgba(10,24,40,.95);color:#EAF2FC;font-size:12px;font-weight:700;padding:9px 6px 9px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:90vw;display:flex;align-items:center;gap:6px}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
@@ -206,12 +215,12 @@ body{
 
   <!-- 화면 1 · 미니앱 목록 -->
   <section id="viewApps" aria-label="미니앱 목록">
-    <div class="head"><span class="k">PUBLISHED APPS</span><span class="rule"></span><span class="count">배포 앱 8곳</span></div>
+    <div class="head"><span class="k">PUBLISHED APPS</span><span class="rule"></span><span class="count">배포 앱 8곳</span><button class="sortbtn" id="sortBtn" type="button" aria-haspopup="dialog" aria-label="정렬순서"><span aria-hidden="true">⇅</span> <span class="slabel" id="sortLabel">최신 제작순</span></button></div>
 
-    <div class="cards">
+    <div class="cards" id="cards">
 
 
-      <article class="card">
+      <article class="card" data-name="술정리 관리소" data-created="2026-12-18" data-rank="1">
         <div class="ctop">
           <span class="cico" aria-hidden="true">🍶</span>
           <div class="cname">
@@ -229,7 +238,7 @@ body{
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-name="계좌 QR" data-created="2026-12-16" data-rank="2">
         <div class="ctop">
           <span class="cico" aria-hidden="true">🏦</span>
           <div class="cname">
@@ -247,7 +256,7 @@ body{
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-name="옐로리본 가이드" data-created="2026-12-16" data-rank="3">
         <div class="ctop">
           <span class="cico" aria-hidden="true">🎗️</span>
           <div class="cname">
@@ -265,7 +274,7 @@ body{
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-name="여행 계획 및 비용" data-created="2026-12-13" data-rank="4">
         <div class="ctop">
           <span class="cico" aria-hidden="true">✈️</span>
           <div class="cname">
@@ -283,7 +292,7 @@ body{
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-name="게임 공유 플랫폼" data-created="2026-12-11" data-rank="5">
         <div class="ctop">
           <span class="cico" aria-hidden="true">🎮</span>
           <div class="cname">
@@ -301,7 +310,7 @@ body{
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-name="기획안 정리소" data-created="2026-12-11" data-rank="6">
         <div class="ctop">
           <span class="cico" aria-hidden="true">📝</span>
           <div class="cname">
@@ -319,7 +328,7 @@ body{
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-name="전용 메신저" data-created="2026-12-11" data-rank="7">
         <div class="ctop">
           <span class="cico" aria-hidden="true">💬</span>
           <div class="cname">
@@ -337,7 +346,7 @@ body{
         </div>
       </article>
 
-      <article class="card self">
+      <article class="card self" data-name="원심무형앱" data-created="2026-12-17" data-pin="last">
         <div class="ctop">
           <span class="cico" aria-hidden="true">📦</span>
           <div class="cname">
@@ -599,14 +608,35 @@ body{
   </div>
 </div>
 
+<!-- ⇅ 정렬순서 -->
+<div class="sheet" id="sortSheet" hidden>
+  <button class="veil" type="button" data-close="sortSheet" aria-label="닫기"></button>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sortTitle">
+    <div class="ph">
+      <h2 id="sortTitle">⇅ 정렬순서</h2>
+      <button class="x" type="button" data-close="sortSheet" aria-label="닫기">✕</button>
+    </div>
+    <div class="sortopts" id="sortOpts" role="radiogroup" aria-label="정렬순서">
+      <button class="sortopt on" type="button" role="radio" data-sort="newest" aria-checked="true"><span class="so-t">최신 제작순</span><span class="so-s">기본 · 지금 순서</span><span class="so-ck" aria-hidden="true">✓</span></button>
+      <button class="sortopt" type="button" role="radio" data-sort="oldest" aria-checked="false"><span class="so-t">오래된 제작순</span><span class="so-s">먼저 만든 앱부터</span><span class="so-ck" aria-hidden="true">✓</span></button>
+      <button class="sortopt" type="button" role="radio" data-sort="name" aria-checked="false"><span class="so-t">이름순</span><span class="so-s">가나다순</span><span class="so-ck" aria-hidden="true">✓</span></button>
+    </div>
+    <button class="btn wide" type="button" data-close="sortSheet">닫기</button>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastAct" type="button" hidden></button></div>
 
 <script>
 (function(){
 'use strict';
-var VERSION='2026.12.21-r2';
+var VERSION='2026.12.21-r3';
 var NOTICE_SEEN='wsa_notice_seen';
 var RELEASES=[
+ {v:"2026.12.21-r3", when:"2026-12-21", title:"⇅ 정렬순서 옵션", items:[
+  '앱 목록 우상단에서 정렬순서를 고를 수 있어요 — 최신 제작순(기본)·오래된 제작순·이름순.',
+  '지금 보이는 순서(최신 제작순, 원심무형앱은 맨 아래)가 기본값이에요.'
+ ]},
  {v:"2026.12.21-r2", when:"2026-12-21", title:"🍶 술정리 관리소 추가", items:[
   '배포 앱 목록에 술정리 관리소가 더해졌어요 — 공개 GitHub 주소·설치 문구 복사·.zip 다운로드를 볼 수 있어요.',
   '📲 앱 설치 창의 다른 앱 목록과 개발 매뉴얼의 배포 앱 기준에도 술정리 관리소를 반영했어요.',
@@ -730,6 +760,41 @@ Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(tab){
   tab.onclick=function(){selectTab(tab.getAttribute('data-tab'));};
 });
 
+/* ── 정렬순서 ──────────────────────────────── */
+var SORT_KEY='wsa_sort';
+var SORT_LABEL={newest:'최신 제작순',oldest:'오래된 제작순',name:'이름순'};
+var sortMode='newest';
+try{var sv=localStorage.getItem(SORT_KEY);if(sv&&SORT_LABEL[sv])sortMode=sv;}catch(e){}
+function applySort(){
+  var box=$('cards');if(!box)return;
+  var arr=Array.prototype.slice.call(box.querySelectorAll('article.card'));
+  arr.sort(function(a,b){
+    var pa=a.getAttribute('data-pin')==='last',pb=b.getAttribute('data-pin')==='last';
+    if(pa!==pb)return pa?1:-1;
+    if(pa&&pb)return 0;
+    if(sortMode==='name'){
+      return String(a.getAttribute('data-name')||'').localeCompare(String(b.getAttribute('data-name')||''),'ko');
+    }
+    var ra=parseInt(a.getAttribute('data-rank'),10)||0,rb=parseInt(b.getAttribute('data-rank'),10)||0;
+    return sortMode==='oldest'?rb-ra:ra-rb;
+  });
+  arr.forEach(function(c){box.appendChild(c);});
+  $('sortLabel').textContent=SORT_LABEL[sortMode];
+  Array.prototype.forEach.call(document.querySelectorAll('#sortOpts [data-sort]'),function(b){
+    var on=b.getAttribute('data-sort')===sortMode;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-checked',on?'true':'false');
+  });
+}
+function setSort(mode){
+  if(!SORT_LABEL[mode])return;
+  sortMode=mode;
+  try{localStorage.setItem(SORT_KEY,mode);}catch(e){}
+  applySort();
+  $('sortSheet').hidden=true;
+  toast('정렬순서: '+SORT_LABEL[mode]);
+}
+
 /* ── 설치 파일(.zip) 내려받기 ───────────────── */
 var bundleUrl=null,bundleBusy=false;
 function preloadBundle(){
@@ -759,6 +824,7 @@ function saveBundle(){
 
 /* ── 시작 ─────────────────────────────────── */
 $('noticeBtn').onclick=openNotice;
+$('sortBtn').onclick=function(){$('sortSheet').hidden=false;};
 $('buildBtn').onclick=function(){$('selfBuildModal').hidden=false;preloadBundle();};
 $('bundleBtn').onclick=function(){if(bundleUrl){saveBundle();}else{$('bundleChip').textContent='준비 중…';preloadBundle();}};
 
@@ -769,6 +835,8 @@ document.addEventListener('click',function(ev){
   if(c){var el=$(c.getAttribute('data-close'));if(el)el.hidden=true;}
   var cp=t.closest('[data-copy]');
   if(cp){copyText(cp.getAttribute('data-copy'),cp);}
+  var so=t.closest('[data-sort]');
+  if(so){setSort(so.getAttribute('data-sort'));}
 });
 
 /* 사용자 수 — 앱 주인에게만 숫자+`명`으로 보인다. */
@@ -783,6 +851,7 @@ function renderUsersBadge(){
 }
 function boot(){
   $('verChip').textContent='v'+VERSION;
+  applySort();
   if(location.hash==='#manual')selectTab('manual');
   api('api/state').then(function(j){
     if(!j||!j.ok)return;
