@@ -5,7 +5,7 @@
 목록을 바꾸려면 json 을 고치고 --sync 를 다시 돌린 뒤 배포한다.
 """
 
-DEV_APP_LIST_VERSION = "2eb6d816cbf45de7"
+DEV_APP_LIST_VERSION = "8d8d21b50dba0899"
 
 # id · label · url · kind(game|mini-app|web) · order (미니앱은 repo_url = GitHub 주소)
 DEFAULT_DEV_APPS = [
@@ -63,5 +63,13 @@ DEFAULT_DEV_APPS = [
         'kind': 'mini-app',
         'repo_url': 'https://github.com/ykpark924/pickle-account-qr',
         "order": 7,
+    },
+    {
+        'id': 'mini-app-alcohol-log',
+        'label': '🍶 술정리 관리소',
+        'url': 'pickle://mini-app?id=153a7abd-b152-4e9a-abe2-d3b60b507565',
+        'kind': 'mini-app',
+        'repo_url': 'https://github.com/ykpark924/pickle-alcohol-log',
+        "order": 8,
     },
 ]
