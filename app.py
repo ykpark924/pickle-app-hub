@@ -37,7 +37,7 @@ app.config["JSON_AS_ASCII"] = False
 app.config["JSON_SORT_KEYS"] = False
 
 # 화면이 새 버전을 알아채는 데 쓰는 문자열. 페이지를 고쳐 배포할 때마다 올린다.
-APP_VERSION = "2026.12.21-r2"
+APP_VERSION = "2026.12.21-r3"
 
 
 def data_dir():
